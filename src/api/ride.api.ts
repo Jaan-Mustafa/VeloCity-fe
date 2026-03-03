@@ -62,6 +62,16 @@ export const rideApi = {
     }),
 
   /**
+   * Get pending ride requests for a driver
+   * GET /api/rides/driver/pending
+   * @param driverId - The driver entity ID (not user ID)
+   */
+  getPendingRidesForDriver: (driverId: number) =>
+    rideServiceClient.get<ApiResponse<Ride[]>>('/api/rides/driver/pending', {
+      headers: { 'X-User-Id': driverId.toString() },
+    }),
+
+  /**
    * Cancel a ride
    * POST /api/rides/{id}/cancel
    */
@@ -118,4 +128,11 @@ export const rideApi = {
     rideServiceClient.post<ApiResponse<Ride>>(`/api/rides/${id}/complete`, null, {
       headers: { 'X-User-Id': driverId.toString() },
     }),
+
+  /**
+   * Pay for a completed ride
+   * POST /api/rides/{id}/pay
+   */
+  payRide: (id: number) =>
+    rideServiceClient.post<ApiResponse<Ride>>(`/api/rides/${id}/pay`),
 }

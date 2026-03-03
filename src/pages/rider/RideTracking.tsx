@@ -14,6 +14,9 @@ import {
   MapPin,
   Clock,
   AlertCircle,
+  CheckCircle,
+  CreditCard,
+  Wallet,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
@@ -32,7 +35,8 @@ import { Spinner } from '@/components/common/Spinner'
 import { DriverInfoCard } from '@/components/ride/DriverInfoCard'
 import { RideStatusIndicator } from '@/components/ride/RideStatusTimeline'
 
-import { useRide, useCancelRide } from '@/hooks/queries/useRides'
+import { useRide, useCancelRide, usePayRide } from '@/hooks/queries/useRides'
+import { useWalletBalance } from '@/hooks/queries/useWallet'
 import { useGeolocation } from '@/hooks/useGeolocation'
 import { formatCurrency } from '@/utils/formatters'
 
@@ -58,7 +62,7 @@ const statusMessages: Record<RideStatus, { title: string; subtitle: string }> = 
   },
   COMPLETED: {
     title: 'Ride completed',
-    subtitle: 'Thank you for riding with us',
+    subtitle: 'Please complete your payment',
   },
   CANCELLED: {
     title: 'Ride cancelled',
@@ -78,6 +82,8 @@ export function RideTrackingPage() {
     refetchInterval: 5000, // Poll every 5 seconds for driver location updates
   })
   const cancelRide = useCancelRide()
+  const payRide = usePayRide()
+  const { data: walletBalance } = useWalletBalance()
 
   const [showCancelModal, setShowCancelModal] = useState(false)
   const [cancelReason, setCancelReason] = useState('')
@@ -98,7 +104,20 @@ export function RideTrackingPage() {
     setShowCancelModal(false)
   }
 
+  const handlePayRide = async () => {
+    try {
+      await payRide.mutateAsync(rideId)
+      toast.success('Payment successful!')
+    } catch (error: any) {
+      const message = error?.response?.data?.message || 'Payment failed'
+      toast.error(message)
+    }
+  }
+
   const canCancel = ride?.status === 'REQUESTED' || ride?.status === 'ACCEPTED'
+  const showPaymentUI = ride?.status === 'COMPLETED' && ride?.paymentStatus === 'PENDING'
+  const paymentCompleted = ride?.status === 'COMPLETED' && ride?.paymentStatus === 'PAID'
+  const hasInsufficientBalance = walletBalance !== undefined && walletBalance < (ride?.fare ?? 0)
 
   if (isLoading) {
     return (
@@ -119,7 +138,23 @@ export function RideTrackingPage() {
     )
   }
 
-  const statusInfo = statusMessages[ride.status]
+  // Get status info with payment-aware messaging
+  const getStatusInfo = () => {
+    if (ride.status === 'COMPLETED') {
+      if (ride.paymentStatus === 'PAID') {
+        return {
+          title: 'Ride completed',
+          subtitle: 'Thank you for riding with us!',
+        }
+      }
+      return {
+        title: 'Ride completed',
+        subtitle: 'Please complete your payment',
+      }
+    }
+    return statusMessages[ride.status]
+  }
+  const statusInfo = getStatusInfo()
   const pickup = { latitude: ride.pickupLatitude, longitude: ride.pickupLongitude }
   const dropoff = { latitude: ride.dropoffLatitude, longitude: ride.dropoffLongitude }
 
@@ -233,6 +268,67 @@ export function RideTrackingPage() {
             </div>
           </Card>
 
+          {/* Payment UI for completed rides */}
+          {showPaymentUI && (
+            <Card className="p-4 bg-primary-50 border border-primary-200">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <CreditCard className="h-5 w-5 text-primary-600" />
+                    <span className="font-medium text-gray-900">Payment Required</span>
+                  </div>
+                  <span className="text-xl font-bold text-primary-600">
+                    {formatCurrency(ride.fare)}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Wallet className="h-4 w-4" />
+                    <span>Wallet Balance</span>
+                  </div>
+                  <span className={`font-medium ${hasInsufficientBalance ? 'text-red-600' : 'text-green-600'}`}>
+                    {walletBalance !== undefined ? formatCurrency(walletBalance) : 'Loading...'}
+                  </span>
+                </div>
+
+                {hasInsufficientBalance && (
+                  <p className="text-sm text-red-600">
+                    Insufficient balance. Please add money to your wallet.
+                  </p>
+                )}
+
+                <Button
+                  variant="primary"
+                  fullWidth
+                  onClick={handlePayRide}
+                  isLoading={payRide.isPending}
+                  disabled={hasInsufficientBalance}
+                  leftIcon={<CreditCard className="h-5 w-5" />}
+                >
+                  Pay {formatCurrency(ride.fare)}
+                </Button>
+              </div>
+            </Card>
+          )}
+
+          {/* Payment completed message */}
+          {paymentCompleted && (
+            <Card className="p-4 bg-green-50 border border-green-200">
+              <div className="flex items-center gap-3">
+                <div className="flex-shrink-0">
+                  <CheckCircle className="h-8 w-8 text-green-600" />
+                </div>
+                <div>
+                  <h3 className="font-medium text-green-900">Payment Completed</h3>
+                  <p className="text-sm text-green-700">
+                    {formatCurrency(ride.fare)} has been deducted from your wallet.
+                  </p>
+                </div>
+              </div>
+            </Card>
+          )}
+
           {/* Actions */}
           <div className="flex gap-3">
             {canCancel && (
@@ -245,7 +341,7 @@ export function RideTrackingPage() {
                 Cancel Ride
               </Button>
             )}
-            {ride.driver && (
+            {ride.driver && !showPaymentUI && !paymentCompleted && (
               <Button
                 variant="primary"
                 fullWidth
@@ -253,6 +349,15 @@ export function RideTrackingPage() {
                 leftIcon={<Phone className="h-5 w-5" />}
               >
                 Call Driver
+              </Button>
+            )}
+            {paymentCompleted && (
+              <Button
+                variant="primary"
+                fullWidth
+                onClick={() => navigate('/rider')}
+              >
+                Back to Home
               </Button>
             )}
           </div>

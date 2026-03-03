@@ -92,7 +92,7 @@ export function useAddMoney() {
   return useMutation({
     mutationFn: (amount: number) => {
       if (!user?.id) throw new Error('No user')
-      return walletApi.addMoney(user.id, amount)
+      return walletApi.addMoney(user.id, { amount, paymentMethod: 'CARD' })
     },
     onSuccess: () => {
       if (user?.id) {

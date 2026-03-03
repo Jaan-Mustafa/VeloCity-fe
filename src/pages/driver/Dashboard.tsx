@@ -13,6 +13,7 @@ import {
   MapPin,
   Navigation,
   ChevronRight,
+  Wallet,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { AnimatePresence } from 'framer-motion'
@@ -35,11 +36,10 @@ import {
   useUpdateLocation,
   useDriverActiveRide,
   useAcceptRide,
+  usePendingRidesForDriver,
 } from '@/hooks/queries/useDriver'
 import { formatCurrency } from '@/utils/formatters'
 import { cn } from '@/utils/cn'
-
-import type { Ride } from '@/types/ride.types'
 
 export function DriverDashboardPage() {
   const navigate = useNavigate()
@@ -62,8 +62,17 @@ export function DriverDashboardPage() {
     refetchInterval: 3000,
   })
 
-  // Mock incoming ride request (in real app, this would come from WebSocket)
-  const [incomingRide, setIncomingRide] = useState<Ride | null>(null)
+  // Fetch pending ride requests when driver is online and has no active ride
+  const { data: pendingRides } = usePendingRidesForDriver(driver?.id, {
+    enabled: !!driver && driver.isAvailable && !activeRide,
+    refetchInterval: 5000, // Poll every 5 seconds
+  })
+
+  // Track declined ride IDs to filter them out
+  const [declinedRideIds, setDeclinedRideIds] = useState<Set<number>>(new Set())
+
+  // Get the first pending ride that hasn't been declined
+  const incomingRide = pendingRides?.find(ride => !declinedRideIds.has(ride.id)) ?? null
 
   // Mock earnings data
   const [todayEarnings] = useState({ amount: 1250, rides: 8 })
@@ -115,7 +124,6 @@ export function DriverDashboardPage() {
     if (!driver?.id) return
     try {
       await acceptRide.mutateAsync({ rideId, driverId: driver.id })
-      setIncomingRide(null)
       toast.success('Ride accepted!')
       navigate(`/driver/ride/${rideId}`)
     } catch (error) {
@@ -125,7 +133,7 @@ export function DriverDashboardPage() {
 
   // Handle decline ride
   const handleDeclineRide = (rideId: number) => {
-    setIncomingRide(null)
+    setDeclinedRideIds(prev => new Set(prev).add(rideId))
     toast('Ride declined', { icon: '🚫' })
   }
 
@@ -180,7 +188,7 @@ export function DriverDashboardPage() {
           <p className="text-gray-600 mb-4">
             Your driver account is being reviewed. This usually takes 24-48 hours.
           </p>
-          <Badge variant="warning" size="lg">Pending Verification</Badge>
+          <Badge variant="warning" size="md">Pending Verification</Badge>
         </Card>
       </div>
     )
@@ -206,25 +214,36 @@ export function DriverDashboardPage() {
             <Menu className="h-5 w-5 text-gray-700" />
           </button>
 
-          {/* Driver status */}
-          <div className="flex items-center gap-3 bg-white rounded-full pl-2 pr-4 py-1 shadow-md">
+          {/* Driver status - Click to go to profile */}
+          <button
+            onClick={() => navigate('/profile')}
+            className="flex items-center gap-3 bg-white rounded-full pl-2 pr-4 py-1 shadow-md hover:bg-gray-50 transition-colors"
+          >
             <Avatar
-              size="sm"
+              size="md"
               name={user?.name}
               src={user?.profileImageUrl || undefined}
             />
-            <div>
+            <div className="text-left">
               <p className="text-sm font-medium text-gray-900">{user?.name}</p>
               <div className="flex items-center gap-1 text-xs text-gray-500">
                 <span>⭐</span>
                 <span>{driver?.rating?.toFixed(1) || '5.0'}</span>
               </div>
             </div>
-          </div>
-
-          <button className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md">
-            <Bell className="h-5 w-5 text-gray-700" />
           </button>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => navigate('/wallet')}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-50"
+            >
+              <Wallet className="h-5 w-5 text-gray-700" />
+            </button>
+            <button className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md">
+              <Bell className="h-5 w-5 text-gray-700" />
+            </button>
+          </div>
         </div>
       </div>
 

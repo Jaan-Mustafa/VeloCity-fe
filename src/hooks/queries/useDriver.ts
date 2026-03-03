@@ -18,6 +18,7 @@ export const driverKeys = {
   profile: (userId: number) => [...driverKeys.all, 'profile', userId] as const,
   profileById: (driverId: number) => [...driverKeys.all, 'profileById', driverId] as const,
   incomingRides: () => [...driverKeys.all, 'incoming'] as const,
+  pendingRides: (driverId: number) => [...driverKeys.all, 'pending', driverId] as const,
   activeRide: () => [...driverKeys.all, 'activeRide'] as const,
   earnings: (period: string) => [...driverKeys.all, 'earnings', period] as const,
 }
@@ -128,6 +129,33 @@ export function useDriverActiveRide(
     },
     enabled: (options?.enabled ?? true) && !!driverId,
     refetchInterval: options?.refetchInterval ?? 5000,
+    retry: false,
+  })
+}
+
+/**
+ * Get pending ride requests for a driver
+ * Returns REQUESTED rides matching the driver's vehicle type
+ * @param driverId - The driver entity ID (not user ID)
+ */
+export function usePendingRidesForDriver(
+  driverId: number | undefined,
+  options?: { enabled?: boolean; refetchInterval?: number }
+) {
+  return useQuery({
+    queryKey: driverKeys.pendingRides(driverId ?? 0),
+    queryFn: async () => {
+      if (!driverId) return []
+      try {
+        const response = await rideApi.getPendingRidesForDriver(driverId)
+        return response.data.data || []
+      } catch (error: any) {
+        console.error('Failed to fetch pending rides:', error)
+        return []
+      }
+    },
+    enabled: (options?.enabled ?? true) && !!driverId,
+    refetchInterval: options?.refetchInterval ?? 5000, // Poll every 5 seconds
     retry: false,
   })
 }

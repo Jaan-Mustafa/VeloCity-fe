@@ -15,6 +15,7 @@ import { RideCard } from '@/components/ride/RideCard'
 
 import { useRideHistory } from '@/hooks/queries/useRides'
 import { cn } from '@/utils/cn'
+import { BottomNav } from '@/components/layout/BottomNav'
 
 type FilterType = 'all' | 'completed' | 'cancelled'
 
@@ -144,6 +145,9 @@ export function RideHistoryPage() {
           </div>
         )}
       </main>
+
+      {/* Bottom Navigation */}
+      <BottomNav />
     </div>
   )
 }

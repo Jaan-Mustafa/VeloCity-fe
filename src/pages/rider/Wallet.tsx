@@ -31,6 +31,7 @@ import { Badge } from '@/components/common/Badge'
 import { useWallet, useTransactions, useAddMoney, useCreateWallet } from '@/hooks/queries/useWallet'
 import { formatCurrency, formatDate, formatTime } from '@/utils/formatters'
 import { cn } from '@/utils/cn'
+import { BottomNav } from '@/components/layout/BottomNav'
 
 import type { Transaction, TransactionType } from '@/types/wallet.types'
 
@@ -122,6 +123,9 @@ export function WalletPage() {
             }
           />
         </main>
+
+        {/* Bottom Navigation */}
+        <BottomNav />
       </div>
     )
   }
@@ -293,6 +297,9 @@ export function WalletPage() {
           </Button>
         </form>
       </Modal>
+
+      {/* Bottom Navigation */}
+      <BottomNav />
     </div>
   )
 }

@@ -118,8 +118,8 @@ function setupInterceptors(client: AxiosInstance) {
         config.headers.Authorization = `Bearer ${accessToken}`
       }
 
-      // Add X-User-Id header for ride service
-      if (user?.id) {
+      // Add X-User-Id header for ride service (only if not already set)
+      if (user?.id && !config.headers['X-User-Id']) {
         config.headers['X-User-Id'] = user.id.toString()
       }
 

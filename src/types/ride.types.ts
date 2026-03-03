@@ -13,6 +13,8 @@ export type RideStatus =
   | 'COMPLETED'
   | 'CANCELLED'
 
+export type PaymentStatus = 'PENDING' | 'PAID' | 'FAILED'
+
 export interface RideRequest {
   pickupLatitude: number
   pickupLongitude: number
@@ -51,6 +53,8 @@ export interface Ride {
   fare: number
   distanceKm: number
   durationMinutes: number
+  paymentStatus: PaymentStatus | null
+  paidAt: string | null
   driver: DriverInfo | null
   requestedAt: string
   acceptedAt: string | null

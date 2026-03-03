@@ -39,6 +39,7 @@ import { calculateFare, type RouteResult } from '@/services/routing.service'
 import { driverApi, rideApi } from '@/api'
 import { formatCurrency } from '@/utils/formatters'
 import { cn } from '@/utils/cn'
+import { BottomNav } from '@/components/layout/BottomNav'
 
 import type { Location } from '@/types/api.types'
 import type { NearbyDriver, VehicleType } from '@/types/driver.types'
@@ -219,13 +220,21 @@ export function RiderHomePage() {
           </button>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => navigate('/wallet')}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-50"
+            >
+              <Wallet className="h-5 w-5 text-gray-700" />
+            </button>
             <button className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md">
               <Bell className="h-5 w-5 text-gray-700" />
               <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center">
                 2
               </span>
             </button>
-            <Avatar size="md" name={user?.name} src={user?.profileImageUrl || undefined} />
+            <button onClick={() => navigate('/profile')}>
+              <Avatar size="md" name={user?.name} src={user?.profileImageUrl || undefined} />
+            </button>
           </div>
         </div>
       </div>
@@ -378,6 +387,9 @@ export function RiderHomePage() {
           )}
         </div>
       </div>
+
+      {/* Bottom Navigation */}
+      <BottomNav />
     </div>
   )
 }

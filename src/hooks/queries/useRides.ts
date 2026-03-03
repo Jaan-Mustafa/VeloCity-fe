@@ -122,3 +122,20 @@ export function useFareEstimate() {
     mutationFn: (params: FareEstimateParams) => rideApi.estimateFare(params),
   })
 }
+
+/**
+ * Pay for a completed ride
+ */
+export function usePayRide() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (rideId: number) => rideApi.payRide(rideId),
+    onSuccess: (_, rideId) => {
+      queryClient.invalidateQueries({ queryKey: rideKeys.detail(rideId) })
+      queryClient.invalidateQueries({ queryKey: rideKeys.active() })
+      // Invalidate wallet queries to refresh balance
+      queryClient.invalidateQueries({ queryKey: ['wallet'] })
+    },
+  })
+}
