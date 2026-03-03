@@ -5,7 +5,7 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Clock, Car } from 'lucide-react'
+import { ArrowLeft, Car } from 'lucide-react'
 
 import { Card } from '@/components/common/Card'
 import { Button } from '@/components/common/Button'
@@ -115,7 +115,6 @@ export function DriverTripsPage() {
                 key={ride.id}
                 ride={ride}
                 onClick={() => handleRideClick(ride.id)}
-                showDriver={false}
               />
             ))}
 

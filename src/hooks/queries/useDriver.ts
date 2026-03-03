@@ -9,7 +9,6 @@ import { rideKeys } from './useRides'
 import type {
   RegisterDriverRequest,
   UpdateLocationRequest,
-  UpdateAvailabilityRequest,
 } from '@/types/driver.types'
 
 // Query keys

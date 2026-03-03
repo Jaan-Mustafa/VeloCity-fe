@@ -20,7 +20,6 @@ import toast from 'react-hot-toast'
 import { Button } from '@/components/common/Button'
 import { Input } from '@/components/common/Input'
 import { Card } from '@/components/common/Card'
-import { Badge } from '@/components/common/Badge'
 
 import { useRegisterDriver } from '@/hooks/queries/useDriver'
 import { cn } from '@/utils/cn'

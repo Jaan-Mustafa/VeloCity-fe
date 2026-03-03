@@ -13,7 +13,6 @@ import {
 } from 'lucide-react'
 
 import { Card } from '@/components/common/Card'
-import { Spinner } from '@/components/common/Spinner'
 import { useWallet } from '@/hooks/queries/useWallet'
 import { formatCurrency } from '@/utils/formatters'
 import { BottomNav } from '@/components/layout/BottomNav'

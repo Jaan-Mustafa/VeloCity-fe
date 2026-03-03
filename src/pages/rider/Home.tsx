@@ -28,7 +28,6 @@ import {
 import { LocationSearch } from '@/components/map/LocationSearch'
 import { RouteDisplay } from '@/components/map/RouteDisplay'
 import { Button } from '@/components/common/Button'
-import { Card } from '@/components/common/Card'
 import { Avatar } from '@/components/common/Avatar'
 
 import { useGeolocation } from '@/hooks/useGeolocation'
@@ -56,15 +55,10 @@ const vehicleOptions: { type: VehicleType; name: string; icon: string; descripti
 export function RiderHomePage() {
   const navigate = useNavigate()
   const { user } = useAuthStore()
-  const {
-    coordinates: currentLocation,
-    isLoading: isLocating,
-    error: locationError,
-    refresh: refreshLocation,
-  } = useGeolocation()
+  const { coordinates: currentLocation } = useGeolocation()
 
   // Location store
-  const { pickup, dropoff, setPickup, setDropoff, clearLocations } = useLocationStore()
+  const { pickup, dropoff, setPickup, setDropoff } = useLocationStore()
 
   // Local state
   const [nearbyDrivers, setNearbyDrivers] = useState<NearbyDriver[]>([])

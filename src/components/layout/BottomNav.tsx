@@ -4,7 +4,7 @@
  */
 
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Home, Clock, Wallet, User, Car, MapPin, Activity } from 'lucide-react'
+import { Home, Clock, Wallet, User, Activity } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 import { useAuthStore } from '@/store/authStore'
@@ -18,7 +18,7 @@ interface NavItemProps {
   onClick: () => void
 }
 
-function NavItem({ icon, label, href, isActive, onClick }: NavItemProps) {
+function NavItem({ icon, label, isActive, onClick }: NavItemProps) {
   return (
     <button
       onClick={onClick}
@@ -49,7 +49,6 @@ export function BottomNav({ className }: BottomNavProps) {
   const location = useLocation()
   const { user } = useAuthStore()
 
-  const isRider = user?.role === 'RIDER'
   const isDriver = user?.role === 'DRIVER'
 
   const riderNavItems = [

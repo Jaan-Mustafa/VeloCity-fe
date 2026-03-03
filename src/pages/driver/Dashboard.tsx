@@ -3,7 +3,7 @@
  * Main page for drivers with map, online toggle, and ride management
  */
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Menu,
@@ -35,17 +35,12 @@ import {
   useAcceptRide,
   usePendingRidesForDriver,
 } from '@/hooks/queries/useDriver'
-import { cn } from '@/utils/cn'
 import { BottomNav } from '@/components/layout/BottomNav'
 
 export function DriverDashboardPage() {
   const navigate = useNavigate()
   const { user } = useAuthStore()
-  const {
-    coordinates: currentLocation,
-    isLoading: isLocating,
-    refresh: refreshLocation,
-  } = useGeolocation()
+  const { coordinates: currentLocation } = useGeolocation()
 
   // Driver profile and status
   const { data: driver, isLoading: driverLoading } = useDriverProfile()

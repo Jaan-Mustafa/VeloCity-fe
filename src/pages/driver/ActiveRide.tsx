@@ -13,7 +13,6 @@ import {
   Navigation,
   Flag,
   AlertCircle,
-  Check,
   Play,
   CheckCircle,
 } from 'lucide-react'
@@ -42,7 +41,6 @@ import {
   useDriverProfile,
 } from '@/hooks/queries/useDriver'
 import { formatCurrency } from '@/utils/formatters'
-import { cn } from '@/utils/cn'
 
 import type { RideStatus } from '@/types/ride.types'
 

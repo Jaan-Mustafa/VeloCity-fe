@@ -3,7 +3,7 @@
  * Displays driver earnings summary
  */
 
-import { TrendingUp, TrendingDown, Car, Clock, DollarSign } from 'lucide-react'
+import { TrendingUp, TrendingDown, Car, Clock } from 'lucide-react'
 
 import { Card } from '@/components/common/Card'
 import { formatCurrency } from '@/utils/formatters'

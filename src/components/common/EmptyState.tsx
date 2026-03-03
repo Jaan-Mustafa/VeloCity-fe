@@ -1,14 +1,10 @@
 import { cn } from '@/utils/cn'
-import { Button } from './Button'
 
 export interface EmptyStateProps {
   icon?: React.ReactNode
   title: string
   description?: string
-  action?: {
-    label: string
-    onClick: () => void
-  }
+  action?: React.ReactNode
   className?: string
 }
 
@@ -35,16 +31,7 @@ const EmptyState = ({
       {description && (
         <p className="mt-1 max-w-sm text-sm text-gray-500">{description}</p>
       )}
-      {action && (
-        <Button
-          variant="primary"
-          size="md"
-          className="mt-4"
-          onClick={action.onClick}
-        >
-          {action.label}
-        </Button>
-      )}
+      {action && <div className="mt-4">{action}</div>}
     </div>
   )
 }

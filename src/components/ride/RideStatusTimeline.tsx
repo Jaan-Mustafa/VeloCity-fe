@@ -3,7 +3,7 @@
  * Shows the progress of a ride through different statuses
  */
 
-import { Check, Clock, Car, MapPin, Navigation, Flag, X } from 'lucide-react'
+import { Check, Clock, Car, MapPin, Flag, X } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import type { RideStatus } from '@/types/ride.types'
 

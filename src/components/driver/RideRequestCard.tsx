@@ -7,19 +7,15 @@ import { useState, useEffect } from 'react'
 import {
   MapPin,
   Navigation,
-  Clock,
   User,
-  Star,
   X,
   Check,
-  DollarSign,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 import { Card } from '@/components/common/Card'
 import { Button } from '@/components/common/Button'
-import { Avatar } from '@/components/common/Avatar'
-import { formatCurrency, formatDistance } from '@/utils/formatters'
+import { formatCurrency } from '@/utils/formatters'
 import { cn } from '@/utils/cn'
 
 import type { Ride } from '@/types/ride.types'

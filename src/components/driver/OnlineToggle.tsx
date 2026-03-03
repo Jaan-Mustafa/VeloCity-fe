@@ -5,8 +5,6 @@
 
 import { useState } from 'react'
 import { Power, Loader2 } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
-
 import { cn } from '@/utils/cn'
 
 interface OnlineToggleProps {

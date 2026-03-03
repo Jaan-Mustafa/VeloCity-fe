@@ -30,7 +30,6 @@ import { useAuthStore } from '@/store/authStore'
 import { userApi, getErrorMessage } from '@/api'
 import { updateProfileSchema, type UpdateProfileFormData } from '@/utils/validators'
 import { formatDate } from '@/utils/formatters'
-import { cn } from '@/utils/cn'
 
 export function ProfilePage() {
   const navigate = useNavigate()

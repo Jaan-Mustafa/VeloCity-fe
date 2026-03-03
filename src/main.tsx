@@ -6,6 +6,9 @@ import { Toaster } from 'react-hot-toast'
 import App from './App'
 import './styles/index.css'
 
+// Get basename for router (for GitHub Pages deployment)
+const basename = import.meta.env.BASE_URL
+
 // Create React Query client
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -23,7 +26,7 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <App />
         <Toaster
           position="top-right"

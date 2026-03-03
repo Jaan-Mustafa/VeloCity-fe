@@ -98,7 +98,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     onClose()
   }
 
-  const isRider = user?.role === 'RIDER'
   const isDriver = user?.role === 'DRIVER'
 
   const riderNavItems = [
@@ -172,7 +171,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   icon={item.icon}
                   label={item.label}
                   href={item.href}
-                  badge={item.badge}
+                  badge={'badge' in item ? (item.badge as string) : undefined}
                   isActive={location.pathname === item.href}
                   onClick={onClose}
                 />

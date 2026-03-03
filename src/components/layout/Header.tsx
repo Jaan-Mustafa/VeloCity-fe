@@ -4,8 +4,8 @@
  */
 
 import { useState } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
-import { Menu, Bell, Search, ArrowLeft, X } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Menu, Bell, Search, ArrowLeft } from 'lucide-react'
 
 import { Avatar } from '@/components/common/Avatar'
 import { useAuthStore } from '@/store/authStore'
@@ -37,7 +37,6 @@ export function Header({
   className,
 }: HeaderProps) {
   const navigate = useNavigate()
-  const location = useLocation()
   const { user } = useAuthStore()
   const [notificationCount] = useState(2) // Would come from a store/API
 

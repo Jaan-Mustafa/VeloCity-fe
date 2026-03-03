@@ -9,7 +9,6 @@ import {
   ArrowLeft,
   X,
   Phone,
-  MessageSquare,
   Navigation,
   MapPin,
   Clock,

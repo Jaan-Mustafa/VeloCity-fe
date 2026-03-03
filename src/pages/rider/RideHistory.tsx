@@ -5,7 +5,7 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Clock, Filter, Search } from 'lucide-react'
+import { ArrowLeft, Clock } from 'lucide-react'
 
 import { Card } from '@/components/common/Card'
 import { Button } from '@/components/common/Button'

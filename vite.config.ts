@@ -5,6 +5,9 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // For GitHub Pages deployment
+  // Repo: https://github.com/Jaan-Mustafa/VeloCity-fe
+  base: process.env.GITHUB_PAGES ? '/VeloCity-fe/' : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

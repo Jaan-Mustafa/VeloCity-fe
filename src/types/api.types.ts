@@ -33,7 +33,10 @@ export interface ValidationError {
   message: string
 }
 
-export interface ValidationErrorResponse extends ErrorResponse {
+export interface ValidationErrorResponse {
+  success: false
+  message: string
+  timestamp: string
   errors: ValidationError[]
 }
 

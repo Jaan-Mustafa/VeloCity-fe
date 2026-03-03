@@ -61,7 +61,7 @@ export function useTransactions(page: number = 0, size: number = 20) {
     queryKey: walletKeys.transactions(user?.id ?? 0, page, size),
     queryFn: async () => {
       if (!user?.id) throw new Error('No user')
-      const response = await walletApi.getTransactions(user.id, page, size)
+      const response = await walletApi.getTransactionHistory(user.id, page, size)
       return response.data.data
     },
     enabled: !!user?.id,
@@ -75,7 +75,7 @@ export function useTransaction(id: number) {
   return useQuery({
     queryKey: walletKeys.transaction(id),
     queryFn: async () => {
-      const response = await walletApi.getTransactionDetail(id)
+      const response = await walletApi.getTransaction(id)
       return response.data.data
     },
     enabled: !!id,
@@ -112,7 +112,10 @@ export function useCreateWallet() {
   const user = useAuthStore((state) => state.user)
 
   return useMutation({
-    mutationFn: () => walletApi.createWallet(),
+    mutationFn: () => {
+      if (!user?.id) throw new Error('No user')
+      return walletApi.createWallet(user.id)
+    },
     onSuccess: () => {
       if (user?.id) {
         queryClient.invalidateQueries({ queryKey: walletKeys.detail(user.id) })
