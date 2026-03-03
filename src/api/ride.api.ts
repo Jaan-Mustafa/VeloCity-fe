@@ -135,4 +135,15 @@ export const rideApi = {
    */
   payRide: (id: number) =>
     rideServiceClient.post<ApiResponse<Ride>>(`/api/rides/${id}/pay`),
+
+  /**
+   * Get driver's ride history
+   * GET /api/rides/driver/history
+   * @param driverId - The driver entity ID (not user ID)
+   */
+  getDriverRideHistory: (driverId: number, page = 0, size = 20) =>
+    rideServiceClient.get<ApiResponse<Page<Ride>>>('/api/rides/driver/history', {
+      params: { page, size },
+      headers: { 'X-User-Id': driverId.toString() },
+    }),
 }

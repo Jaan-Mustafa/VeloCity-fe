@@ -225,3 +225,21 @@ export function useCompleteRide() {
     },
   })
 }
+
+/**
+ * Get driver's ride history
+ */
+export function useDriverRideHistory(page: number = 0, size: number = 20) {
+  const user = useAuthStore((state) => state.user)
+  const { data: driver } = useDriverProfile()
+
+  return useQuery({
+    queryKey: [...driverKeys.all, 'history', driver?.id, { page, size }],
+    queryFn: async () => {
+      if (!driver?.id) throw new Error('No driver')
+      const response = await rideApi.getDriverRideHistory(driver.id, page, size)
+      return response.data.data
+    },
+    enabled: !!driver?.id && user?.role === 'DRIVER',
+  })
+}

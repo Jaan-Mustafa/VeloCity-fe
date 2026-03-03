@@ -14,6 +14,7 @@ interface OnlineToggleProps {
   onToggle: (isOnline: boolean) => Promise<void>
   disabled?: boolean
   className?: string
+  compact?: boolean
 }
 
 export function OnlineToggle({
@@ -21,7 +22,19 @@ export function OnlineToggle({
   onToggle,
   disabled = false,
   className,
+  compact = false,
 }: OnlineToggleProps) {
+  // Use compact version if compact prop is true
+  if (compact) {
+    return (
+      <OnlineToggleCompact
+        isOnline={isOnline}
+        onToggle={onToggle}
+        disabled={disabled}
+        className={className}
+      />
+    )
+  }
   const [isLoading, setIsLoading] = useState(false)
 
   const handleToggle = async () => {

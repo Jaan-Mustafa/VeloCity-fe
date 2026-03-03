@@ -8,8 +8,6 @@ import { useNavigate } from 'react-router-dom'
 import {
   Menu,
   Bell,
-  Settings,
-  TrendingUp,
   MapPin,
   Navigation,
   ChevronRight,
@@ -26,7 +24,6 @@ import { Badge } from '@/components/common/Badge'
 import { Spinner } from '@/components/common/Spinner'
 import { OnlineToggle } from '@/components/driver/OnlineToggle'
 import { RideRequestCard } from '@/components/driver/RideRequestCard'
-import { EarningsSummary } from '@/components/driver/EarningsCard'
 
 import { useGeolocation } from '@/hooks/useGeolocation'
 import { useAuthStore } from '@/store/authStore'
@@ -38,8 +35,8 @@ import {
   useAcceptRide,
   usePendingRidesForDriver,
 } from '@/hooks/queries/useDriver'
-import { formatCurrency } from '@/utils/formatters'
 import { cn } from '@/utils/cn'
+import { BottomNav } from '@/components/layout/BottomNav'
 
 export function DriverDashboardPage() {
   const navigate = useNavigate()
@@ -73,9 +70,6 @@ export function DriverDashboardPage() {
 
   // Get the first pending ride that hasn't been declined
   const incomingRide = pendingRides?.find(ride => !declinedRideIds.has(ride.id)) ?? null
-
-  // Mock earnings data
-  const [todayEarnings] = useState({ amount: 1250, rides: 8 })
 
   // Update location periodically when online
   useEffect(() => {
@@ -234,6 +228,15 @@ export function DriverDashboardPage() {
           </button>
 
           <div className="flex items-center gap-2">
+            {/* Online Toggle - Compact version in header */}
+            {!incomingRide && !hasActiveRide && (
+              <OnlineToggle
+                isOnline={driver?.isAvailable || false}
+                onToggle={handleToggleOnline}
+                disabled={driverLoading || updateAvailability.isPending}
+                compact
+              />
+            )}
             <button
               onClick={() => navigate('/wallet')}
               className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-50"
@@ -285,47 +288,10 @@ export function DriverDashboardPage() {
             />
           )}
         </AnimatePresence>
-
-        {/* Earnings summary */}
-        {driver?.isAvailable && !incomingRide && !hasActiveRide && (
-          <EarningsSummary
-            todayEarnings={todayEarnings.amount}
-            todayRides={todayEarnings.rides}
-          />
-        )}
-
-        {/* Online toggle - hide when there's an active ride */}
-        {!incomingRide && !hasActiveRide && (
-          <div className="flex justify-center">
-            <OnlineToggle
-              isOnline={driver?.isAvailable || false}
-              onToggle={handleToggleOnline}
-              disabled={driverLoading || updateAvailability.isPending}
-            />
-          </div>
-        )}
-
-        {/* Quick stats when offline */}
-        {!driver?.isAvailable && !incomingRide && !hasActiveRide && (
-          <Card className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-500">Today's Earnings</p>
-                <p className="text-xl font-bold text-gray-900">
-                  {formatCurrency(todayEarnings.amount)}
-                </p>
-              </div>
-              <button
-                onClick={() => navigate('/driver/earnings')}
-                className="flex items-center gap-2 text-primary-600 text-sm font-medium"
-              >
-                <TrendingUp className="h-4 w-4" />
-                View Details
-              </button>
-            </div>
-          </Card>
-        )}
       </div>
+
+      {/* Bottom Navigation */}
+      <BottomNav />
     </div>
   )
 }

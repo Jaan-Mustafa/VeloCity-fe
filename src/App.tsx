@@ -22,6 +22,7 @@ import {
   DriverActiveRidePage,
   DriverRegisterPage,
   DriverEarningsPage,
+  DriverTripsPage,
 } from '@/pages/driver'
 
 // Other Pages
@@ -194,6 +195,14 @@ function App() {
         element={
           <PrivateRoute>
             <DriverEarningsPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/driver/trips"
+        element={
+          <PrivateRoute>
+            <DriverTripsPage />
           </PrivateRoute>
         }
       />
