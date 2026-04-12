@@ -12,7 +12,6 @@ import { Button } from '@/components/common/Button'
 import { Spinner } from '@/components/common/Spinner'
 import { EmptyState } from '@/components/common/EmptyState'
 import { RideCard } from '@/components/ride/RideCard'
-import { BottomNav } from '@/components/layout/BottomNav'
 
 import { useDriverRideHistory } from '@/hooks/queries/useDriver'
 import { cn } from '@/utils/cn'
@@ -40,7 +39,7 @@ export function DriverTripsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-gray-200 bg-white">
         <div className="flex h-14 items-center gap-4 px-4">
@@ -145,9 +144,6 @@ export function DriverTripsPage() {
           </div>
         )}
       </main>
-
-      {/* Bottom Navigation */}
-      <BottomNav />
     </div>
   )
 }

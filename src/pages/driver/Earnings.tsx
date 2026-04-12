@@ -15,14 +15,13 @@ import {
 import { Card } from '@/components/common/Card'
 import { useWallet } from '@/hooks/queries/useWallet'
 import { formatCurrency } from '@/utils/formatters'
-import { BottomNav } from '@/components/layout/BottomNav'
 
 export function DriverEarningsPage() {
   const navigate = useNavigate()
   const { data: wallet, isLoading: walletLoading } = useWallet()
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-gray-200 bg-white">
         <div className="flex h-14 items-center gap-4 px-4">
@@ -96,9 +95,6 @@ export function DriverEarningsPage() {
           </div>
         </Card>
       </main>
-
-      {/* Bottom Navigation */}
-      <BottomNav />
     </div>
   )
 }

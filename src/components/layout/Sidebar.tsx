@@ -13,10 +13,8 @@ import {
   Wallet,
   User,
   Settings,
-  HelpCircle,
   LogOut,
   Star,
-  Gift,
   Shield,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -104,15 +102,12 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { icon: <Home className="h-5 w-5" />, label: 'Home', href: '/rider' },
     { icon: <Clock className="h-5 w-5" />, label: 'My Rides', href: '/rider/rides' },
     { icon: <Wallet className="h-5 w-5" />, label: 'Wallet', href: '/wallet' },
-    { icon: <Star className="h-5 w-5" />, label: 'Saved Places', href: '/rider/places' },
-    { icon: <Gift className="h-5 w-5" />, label: 'Promotions', href: '/promotions', badge: 'New' },
   ]
 
   const driverNavItems = [
     { icon: <Home className="h-5 w-5" />, label: 'Home', href: '/driver' },
     { icon: <Car className="h-5 w-5" />, label: 'My Trips', href: '/driver/trips' },
     { icon: <Wallet className="h-5 w-5" />, label: 'Earnings', href: '/driver/earnings' },
-    { icon: <Star className="h-5 w-5" />, label: 'Ratings', href: '/driver/ratings' },
   ]
 
   const navItems = isDriver ? driverNavItems : riderNavItems
@@ -193,13 +188,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 label="Settings"
                 href="/settings"
                 isActive={location.pathname === '/settings'}
-                onClick={onClose}
-              />
-              <NavItem
-                icon={<HelpCircle className="h-5 w-5" />}
-                label="Help & Support"
-                href="/help"
-                isActive={location.pathname === '/help'}
                 onClick={onClose}
               />
 

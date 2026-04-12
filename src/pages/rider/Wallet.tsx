@@ -31,7 +31,6 @@ import { Badge } from '@/components/common/Badge'
 import { useWallet, useTransactions, useAddMoney, useCreateWallet } from '@/hooks/queries/useWallet'
 import { formatCurrency, formatDate, formatTime } from '@/utils/formatters'
 import { cn } from '@/utils/cn'
-import { BottomNav } from '@/components/layout/BottomNav'
 
 import type { Transaction, TransactionType } from '@/types/wallet.types'
 
@@ -95,7 +94,7 @@ export function WalletPage() {
   // No wallet yet
   if (!walletLoading && !wallet && !walletError) {
     return (
-      <div className="min-h-screen bg-gray-50 pb-20">
+      <div className="min-h-screen bg-gray-50">
         <header className="sticky top-0 z-10 border-b border-gray-200 bg-white">
           <div className="flex h-14 items-center gap-4 px-4">
             <button
@@ -123,15 +122,12 @@ export function WalletPage() {
             }
           />
         </main>
-
-        {/* Bottom Navigation */}
-        <BottomNav />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-gray-200 bg-white">
         <div className="flex h-14 items-center gap-4 px-4">
@@ -297,9 +293,6 @@ export function WalletPage() {
           </Button>
         </form>
       </Modal>
-
-      {/* Bottom Navigation */}
-      <BottomNav />
     </div>
   )
 }

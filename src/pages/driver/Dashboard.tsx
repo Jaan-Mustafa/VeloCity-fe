@@ -35,12 +35,13 @@ import {
   useAcceptRide,
   usePendingRidesForDriver,
 } from '@/hooks/queries/useDriver'
-import { BottomNav } from '@/components/layout/BottomNav'
+import { Sidebar } from '@/components/layout/Sidebar'
 
 export function DriverDashboardPage() {
   const navigate = useNavigate()
   const { user } = useAuthStore()
   const { coordinates: currentLocation } = useGeolocation()
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   // Driver profile and status
   const { data: driver, isLoading: driverLoading } = useDriverProfile()
@@ -199,7 +200,10 @@ export function DriverDashboardPage() {
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-10 p-4">
         <div className="flex items-center justify-between">
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md">
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-50"
+          >
             <Menu className="h-5 w-5 text-gray-700" />
           </button>
 
@@ -285,8 +289,7 @@ export function DriverDashboardPage() {
         </AnimatePresence>
       </div>
 
-      {/* Bottom Navigation */}
-      <BottomNav />
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
     </div>
   )
 }

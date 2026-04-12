@@ -38,7 +38,7 @@ import { calculateFare, type RouteResult } from '@/services/routing.service'
 import { driverApi, rideApi } from '@/api'
 import { formatCurrency } from '@/utils/formatters'
 import { cn } from '@/utils/cn'
-import { BottomNav } from '@/components/layout/BottomNav'
+import { Sidebar } from '@/components/layout/Sidebar'
 
 import type { Location } from '@/types/api.types'
 import type { NearbyDriver, VehicleType } from '@/types/driver.types'
@@ -67,6 +67,7 @@ export function RiderHomePage() {
   const [isPanelExpanded, setIsPanelExpanded] = useState(true)
   const [isLoadingDrivers, setIsLoadingDrivers] = useState(false)
   const [isRequestingRide, setIsRequestingRide] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   // Set current location as pickup on initial load
   useEffect(() => {
@@ -209,7 +210,10 @@ export function RiderHomePage() {
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-10 p-4">
         <div className="flex items-center justify-between">
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md">
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-50"
+          >
             <Menu className="h-5 w-5 text-gray-700" />
           </button>
 
@@ -382,8 +386,7 @@ export function RiderHomePage() {
         </div>
       </div>
 
-      {/* Bottom Navigation */}
-      <BottomNav />
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
     </div>
   )
 }
